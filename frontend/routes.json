@@ -1,0 +1,7 @@
+{
+  "/api/overview": "/overview",
+  "/api/sensor/latest": "/sensor/latest",
+  "/api/logs": "/logs",
+  "/api/devices": "/devices",
+  "/api/device/:id/command": "/devices"
+}

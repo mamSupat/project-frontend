@@ -1,0 +1,17 @@
+{
+  "name": "project-frontend_prefinal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server ./frontend -p 8000",
+    "backend": "npm --prefix backend run start",
+    "backend-dev": "npm --prefix backend run dev",
+    "mock-api": "npx json-server --watch frontend/db.json --routes frontend/routes.json --port 3000",
+    "dev": "concurrently \"npm run backend\" \"npm run start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1",
+    "json-server": "^0.17.4"
+  }
+}

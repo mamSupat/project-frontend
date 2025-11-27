@@ -1,0 +1,14 @@
+{
+  "login": "Login",
+  "login_description": "Enter your email and password to sign in",
+  "email": "Email",
+  "password": "Password",
+  "login_button_loading": "Signing in...",
+  "login_button": "Sign in",
+  "no_account": "Don't have an account?",
+  "register": "Register here",
+  "login_success": "Login successful",
+  "login_failed": "Login failed",
+  "login_error": "Unable to connect to server",
+  "wrong_credentials": "Email or password is incorrect"
+}

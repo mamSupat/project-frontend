@@ -1,0 +1,18 @@
+{
+  "overview": {
+    "onlineCount": 2,
+    "currentMode": "Simulation",
+    "currentModeTh": "โหมดจำลอง",
+    "latestSensorValue": "34 °C"
+  },
+  "sensor": {
+    "latest": { "value": 34 }
+  },
+  "logs": [
+    { "id": 1, "time": "2025-11-27 15:10", "device": "Device A", "command": "ON", "user": "user_demo" }
+  ],
+  "devices": [
+    { "id": "A", "status": "ON" },
+    { "id": "B", "status": "OFF" }
+  ]
+}
