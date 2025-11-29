@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unified IoT Dashboard (Prototype)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="logo">Unify IoT Platform</div>
+    <div class="topbar-right">
+      <span id="user-name">User</span>
+      <select id="role-switch">
+        <option value="user">User View</option>
+        <option value="admin">Admin View</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- ROW 1: System Overview + Device Control -->
+    <section class="row">
+      <section class="card half" id="system-overview">
+        <h2>System Overview / สรุปสถานะระบบ</h2>
+
+        <!-- ข้อความแสดงสถานะการเชื่อมต่อ Backend -->
+        <p id="overview-status" class="hint"></p>
+
+        <ul>
+          <li>อุปกรณ์ออนไลน์: <span id="online-count">--</span></li>
+          <li>โหมดที่ใช้งานอยู่: 
+            <span id="current-mode">Simulation</span>
+            (<span id="current-mode-th">โหมดจำลอง</span>)
+          </li>
+          <li>ค่าล่าสุดของ Sensor: 
+            <span id="latest-sensor-value">--</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card half" id="device-control">
+        <h2>Device Control / ควบคุมอุปกรณ์</h2>
+        <div class="device-list">
+          <div class="device-item">
+            <div class="device-name">Device A</div>
+            <button class="btn" data-device-id="A" data-action="on">ON</button>
+            <button class="btn secondary" data-device-id="A" data-action="off">OFF</button>
+            <span class="status">สถานะ: <span id="status-A">--</span></span>
+          </div>
+
+          <div class="device-item">
+            <div class="device-name">Device B</div>
+            <button class="btn" data-device-id="B" data-action="on">ON</button>
+            <button class="btn secondary" data-device-id="B" data-action="off">OFF</button>
+            <span class="status">สถานะ: <span id="status-B">--</span></span>
+          </div>
+        </div>
+        <!-- หมายเหตุให้ backend: ปุ่มพวกนี้จะเรียก API ควบคุมอุปกรณ์ -->
+      </section>
+    </section>
+
+    <!-- ROW 2: Sensor Panel + Automation Rules -->
+    <section class="row user-only">
+      <section class="card half" id="sensor-panel">
+        <h2>Sensor Panel / ส่วนจำลอง & เซ็นเซอร์จริง</h2>
+
+        <!-- เลือกโหมด -->
+        <div class="field">
+          <label>โหมดเซ็นเซอร์ (Sensor Mode)</label>
+          <select id="sensor-mode">
+            <option value="simulation">Simulation (จำลอง)</option>
+            <option value="real">Real Sensor (จริง)</option>
+          </select>
+        </div>
+
+        <!-- ฟิลด์ temp ใช้เวลา Simulation -->
+        <div class="field">
+          <label for="temp-input">จำลองอุณหภูมิ (Temp)</label>
+          <input id="temp-input" type="number" step="0.1" placeholder="เช่น 32.5" />
+        </div>
+
+        <button class="btn" id="simulate-btn">Simulate</button>
+
+        <p class="hint">
+          * เมื่อกด Simulate ระบบจะส่งข้อมูลไปที่ Backend เพื่อใช้ทดสอบกฎการทำงาน
+        </p>
+      </section>
+
+      <section class="card half" id="automation-rules">
+        <h2>Automation Rules / กฎอัตโนมัติ</h2>
+        <ul id="rules-list">
+          <!-- ตัวอย่างกฎ แสดงแบบ static ไปก่อน -->
+          <li>
+            If <code>temp &gt; 30°C</code> → เปิด Device A
+          </li>
+          <li>
+            If <code>temp &lt; 25°C</code> → ปิด Device A &amp; B
+          </li>
+        </ul>
+        <p class="hint">* ภายหลัง backend จะส่งรายการกฎจริงมาแสดงผ่าน API</p>
+      </section>
+    </section>
+
+    <!-- ROW 3: Activity Log -->
+    <section class="card full user-only" id="activity-log">
+      <h2>Activity Log / ประวัติการสั่งงาน</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>เวลา</th>
+            <th>อุปกรณ์</th>
+            <th>คำสั่ง</th>
+            <th>ผู้สั่ง (User/System)</th>
+          </tr>
+        </thead>
+        <tbody id="log-body">
+          <!-- ตัวอย่างแถว ใส่ไว้ให้เพื่อน backend ดูรูปแบบ -->
+          <tr>
+            <td>2025-11-27 15:10</td>
+            <td>Device A</td>
+            <td>ON</td>
+            <td>user_demo</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ROW 4: Admin Tools (สำหรับ Admin View เท่านั้น) -->
+    <section class="card full admin-only" id="admin-tools">
+      <h2>Admin Tools / เครื่องมือผู้ดูแลระบบ</h2>
+      <p class="hint">
+        ส่วนนี้สำหรับผู้ดูแลระบบเพื่อจัดการกฎอัตโนมัติ อุปกรณ์ และการตั้งค่าแพลตฟอร์ม
+        (เตรียมไว้สำหรับเชื่อมต่อกับ Backend และฐานข้อมูลจริงในอนาคต)
+      </p>
+
+      <div class="admin-grid">
+        <div class="admin-block">
+          <h3>Rule Management / การจัดการกฎ</h3>
+          <ul>
+            <li>ดูรายการกฎอัตโนมัติทั้งหมด</li>
+            <li>เพิ่ม / แก้ไข / ลบ กฎตามค่าสัญญาณเซ็นเซอร์</li>
+            <li>เปิด/ปิดการใช้งานกฎชั่วคราว</li>
+          </ul>
+        </div>
+        <div class="admin-block">
+          <h3>Device Management / การจัดการอุปกรณ์</h3>
+          <ul>
+            <li>ดูสถานะอุปกรณ์ทั้งหมดในระบบ</li>
+            <li>ผูกอุปกรณ์เข้ากับกฎอัตโนมัติ</li>
+            <li>ตั้งชื่อโซนหรือกลุ่มอุปกรณ์</li>
+          </ul>
+        </div>
+        <div class="admin-block">
+          <h3>System Logs / บันทึกการทำงานระบบ</h3>
+          <ul>
+            <li>ดูประวัติการสั่งงานย้อนหลัง</li>
+            <li>กรองข้อมูลตามวันที่ / ผู้ใช้ / อุปกรณ์</li>
+            <li>เตรียมรองรับการส่งออกข้อมูล (Export)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

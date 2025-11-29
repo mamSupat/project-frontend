@@ -1,0 +1,297 @@
+/* ---------- Reset & Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  background: #0b3c5d;
+  color: #f9fafb;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-right span {
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+#role-switch {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.8rem;
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* ---------- Layout ---------- */
+.dashboard {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 20px 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.half {
+  flex: 1 1 48%;
+  min-width: 280px;
+}
+
+.full {
+  flex: 1 1 100%;
+}
+
+/* ---------- Typography ---------- */
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+ul {
+  margin-left: 1.15rem;
+  margin-top: 4px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+/* ข้อความบอกสถานะ backend */
+#overview-status.hint {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* ---------- Fields ---------- */
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+input[type="number"],
+select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  min-width: 160px;
+}
+
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 1px #6366f133;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #4f46e5;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #f9fafb;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn.secondary {
+  background: #e5e7eb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.btn.secondary:hover {
+  background: #d1d5db;
+}
+
+/* ---------- Device Control ---------- */
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.device-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.device-name {
+  min-width: 80px;
+  font-weight: 500;
+}
+
+.status {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* ===== Device Status Colors (Blue-Purple Theme) ===== */
+.status span {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+/* ON = เขียว */
+.device-on {
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #34d399;
+}
+
+/* OFF = เทา */
+.device-off {
+  color: #374151;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+}
+
+/* ---------- Hint text ---------- */
+.hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ---------- Activity Log Table ---------- */
+#activity-log table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+#activity-log thead th {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+#activity-log tbody td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 6px 10px;
+}
+
+/* ===== Activity Log Zebra Row (Blue-Purple Soft) ===== */
+#activity-log tbody tr:nth-child(odd) {
+  background: #f5f3ff;   /* ม่วงอ่อน */
+}
+
+#activity-log tbody tr:nth-child(even) {
+  background: #eef2ff;   /* น้ำเงินอ่อน */
+}
+
+#activity-log tbody tr:hover {
+  background: #ddd6fe;   /* hover ม่วงกลาง */
+}
+
+/* ---------- Admin Tools ---------- */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.admin-block {
+  border-radius: 10px;
+  border: 1px dashed #c4b5fd;
+  background: #faf5ff;
+  padding: 10px 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 0 12px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .half {
+    flex: 1 1 100%;
+  }
+
+  .topbar {
+    padding-inline: 16px;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+}
